@@ -60,3 +60,68 @@ graph LR
 - [ ] 主分支中的 README 为唯一受控发布版本
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch · Anhang: Prozessgovernance
+
+## RACI-Verantwortungsmatrix
+
+> R = Durchführungsverantwortung; A = Gesamtverantwortung; C = konsultiert; I = informiert.
+
+| Kernprozess | Beschaffung | Projekt | Technik | Planung | Freigabe | Logistik | Qualität | Lieferant |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Vollständigkeit des Bedarfs bestätigen | R | A | C | C | I | I | I | I |
+| Anfrage und Angebotsprüfung | A/R | C | C | I | I | I | I | R |
+| Finale Bestellunterlagen bestätigen | R | A | C | C | I | I | I | R |
+| SAP-Bestellung anlegen | R | C | I | C | A | I | I | I |
+| Formelle Bestellung versenden | R | I | I | I | A | I | I | I |
+| AB prüfen | A/R | C | C | C | I | I | I | R |
+| Liefertermine und Änderungen steuern | R | A | C | C | I | I | I | R |
+| Wareneingang und Systemerfassung | C | I | I | I | I | A/R | C | I |
+| Qualitätsfreigabe | C | I | C | I | I | C | A/R | I |
+| Lieferantenabweichung schließen | A/R | C | C | I | I | C | R | R |
+| Unterlagen archivieren und Projekt schließen | A/R | I | I | I | I | C | C | I |
+
+## KPI und Kontrollkennzahlen
+
+| Kennzahl | Definition | Zielwert | Warnschwelle | Häufigkeit |
+|---|---|---:|---:|---|
+| Pünktliche Angebotsrücklaufquote | Fristgerecht erhaltene Angebote / fällige Anfragen | ≥95% | <90% | Monatlich |
+| Erstfreigabequote der Angebote | Angebote ohne Überarbeitung / geprüfte Angebote | ≥90% | <80% | Monatlich |
+| Pünktliche Rücklaufquote der AB | Fristgerecht erhaltene AB / versendete Bestellungen | ≥95% | <90% | Wöchentlich/monatlich |
+| AB ohne Abweichung | AB ohne Abweichung / geprüfte AB | ≥95% | <90% | Monatlich |
+| Pünktliche Lieferquote | Zum bestätigten Termin eingetroffene Lieferungen / alle Lieferungen | ≥95% | <90% | Monatlich |
+| Qualitäts-Erstfreigabequote | Beim ersten Prüfschritt freigegebene Fahrgestelle / geprüfte Fahrgestelle | ≥98% | <95% | Monatlich |
+| Vollständigkeit wichtiger Anhänge | Bestellungen mit vollständigen Anhängen / geprüfte Bestellungen | 100% | <98% | Monatlich |
+| Fristgerechter Abschluss roter Risiken | Fristgerecht geschlossene rote Risiken / alle roten Risiken | 100% | <95% | Wöchentlich |
+
+## Ausnahmen und Eskalationsmechanismus
+
+```mermaid
+graph LR
+    A["Abweichung oder Ausnahme feststellen"] --> B["Technische, Kosten-, Termin- und Compliance-Auswirkung bewerten"] --> C{"Innerhalb des Standardprozesses lösbar"}
+    C -- Ja --> D["Verantwortliche legen Korrekturmaßnahme fest"] --> E["Innerhalb der Frist abschließen"] --> F["Nachweis speichern und Prozessprotokoll aktualisieren"]
+    C -- Nein --> G["An Prozessverantwortliche und autorisierte Freigabeperson eskalieren"] --> H["Umfang, Frist und Abhilfemaßnahmen dokumentieren"] --> I["Genehmigen oder ablehnen"]
+    I -- Genehmigt --> E
+    I -- Abgelehnt --> J["Vorgang stoppen und Standardprozess wieder aufnehmen"]
+```
+
+## Vorlage für Änderungsprotokolle
+
+| Version | Datum | Änderungstyp | Änderung | Betroffene Prozesse | Eingebracht von | Geprüft von | Freigegeben von |
+|---|---|---|---|---|---|---|---|
+| V9.0 | YYYY-MM-DD | Kompatibilitätskorrektur | Instabile Mermaid-Initialisierung und benutzerdefinierte Styles entfernt; native Syntax vereinheitlicht | Alle Prozesse |  |  |  |
+
+## Checkliste vor Veröffentlichung
+
+- [ ] Alle Mermaid-Diagramme verwenden GitHub-kompatible Syntax und werden korrekt dargestellt.
+- [ ] Alle Verzeichnislinks führen zum richtigen Prozessdokument.
+- [ ] Prozessverantwortliche, Ausführende und Freigebende haben den Inhalt bestätigt.
+- [ ] SAP-Transaktionen, Felder, E-Mail-Adressen und Dateipfade sind aktuell.
+- [ ] Jedes Qualitätstor hat klar definierte Eingaben, Entscheidungskriterien und Ergebnisse.
+- [ ] Für alle Ausnahmen liegen schriftliche Freigaben und Abschlussnachweise vor.
+- [ ] Frühere Versionen sind als ungültig gekennzeichnet oder archiviert.
+- [ ] Die README im Hauptbranch ist die einzige kontrollierte Veröffentlichung.
+
+[← Zurück zum Verzeichnis](../README.md)

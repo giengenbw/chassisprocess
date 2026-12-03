@@ -57,3 +57,59 @@ graph LR
 <a id="c1"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Prozessarchitektur
+
+### 1. End-to-End-Prozess über den gesamten Lebenszyklus
+
+```mermaid
+graph LR
+    A["Projekt- oder Ausschreibungsbedarf erhalten"] --> B["Projektstammdaten bestätigen"]
+    B --> C["Technische Spezifikationen und kaufmännische Bedingungen zusammenstellen"]
+    C --> D["Angebot beim Lieferanten anfragen"]
+    D --> E["Angebot prüfen"]
+    E -- Abweichung vorhanden --> F["Überarbeitetes Angebot anfordern"]
+    F --> E
+    E -- Prüfung bestanden --> G["Fahrgestellbudget und Vorkalkulation erstellen"]
+    G --> H{"Projekt gewonnen"}
+    H -- Nein --> I["Unterlagen archivieren und Projekt schließen"]
+    H -- Ja --> J["Abschließende technische Fahrgestellprüfung erhalten"]
+    J --> K["Formelle Bestellunterlagen beim Lieferanten anfordern"]
+    K --> L["Bestellunterlagen prüfen"]
+    L -- Abweichung vorhanden --> M["Technische oder kaufmännische Klärung"]
+    M --> L
+    L -- Prüfung bestanden --> N["SAP-Bestellung anlegen"]
+    N --> O["Interne Prüfung und Freigabe"]
+    O --> P["Formelle Bestellung versenden"]
+    P --> Q["Auftragsbestätigung AB nachverfolgen und prüfen"]
+    Q --> R["Liefertermine und Konfigurationsänderungen steuern"]
+    R --> S["Fahrgestell annehmen und einlagern"]
+    S --> T["Qualitätsprüfung durchführen"]
+    T -- Nicht freigegeben --> U["Abweichung beheben und erneut prüfen"]
+    U --> T
+    T -- Freigegeben --> V["Zulassungs- und Projektunterlagen abschließen"]
+```
+
+### 2. Zusammenarbeit der Beschaffungsrollen
+
+```mermaid
+graph LR
+    A["Ausschreibungs- oder Projektanforderer"] -- Bedarf und Frist übermitteln --> B["Fahrgestellbeschaffung"]
+    C["Technische Entwicklung"] -- Spezifikation, Pflicht- und Ausschlusscodes übermitteln --> B
+    D["Produktionsplanung"] -- SOP und Änderungen der Produktionsplanung übermitteln --> B
+    B -- Anfrage und Klärung --> E["Fahrgestelllieferant"]
+    E -- Angebot, Bestellunterlagen, AB und Liefertermin --> B
+    B -- Konfiguration und Preis bestätigen --> F["Projektleitung"]
+    B -- SAP-Bestellung freigeben lassen --> G["Autorisierte Freigabeperson"]
+    B -- Ankunftsinformation --> H["Logistik"]
+    H -- Wareneingang und Lieferschein --> I["Qualität"]
+    I -- Prüfergebnis --> B
+    B -- Korrekturmaßnahme bei Abweichung --> E
+    I -- Freigabe --> J["Produktion"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

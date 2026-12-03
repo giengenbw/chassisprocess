@@ -80,3 +80,80 @@ graph LR
 <a id="c6"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Teil 5: Auftragsbestätigung AB
+
+**Prozessziel:** Sicherstellen, dass die vom Lieferanten bestätigten kaufmännischen und technischen Bedingungen mit der Bestellung übereinstimmen.<br>
+**Hauptverantwortlich:** Fahrgestellbeschaffung.<br>
+**Wichtige Kontrollen:** Konfiguration, Preis, Menge, Liefertermin, Lieferadresse, Zahlungsbedingungen und Änderungsstichtag.
+
+### 25. Auftragsbestätigung AB nachverfolgen
+
+```mermaid
+graph LR
+    A["Formelle Bestellung versendet"] --> B["Versanddatum erfassen"]
+    B --> C["Antwortfrist für AB festlegen"]
+    C --> D{"AB bis zur Frist erhalten"}
+    D -- Ja --> E["Eingangsdatum der AB erfassen"]
+    E --> F["AB-Prüfung starten"]
+    D -- Nein --> G["Erste Erinnerung senden"]
+    G --> H["Nächsten Nachverfolgungstermin festlegen"]
+    H --> I{"Eindeutige Rückmeldung erhalten"}
+    I -- Ja --> J["Vom Lieferanten zugesagten Termin erfassen"]
+    J --> K{"Bis zum zugesagten Termin erhalten"}
+    K -- Ja --> E
+    K -- Nein --> L["Zweite Erinnerung senden und eskalieren"]
+    I -- Nein --> L
+    L --> M["Projekt und Beschaffungsleitung informieren"]
+    M --> D
+```
+
+### 26. Auftragsbestätigung vollständig prüfen
+
+```mermaid
+graph LR
+    A["AB öffnen"] --> B["Eigene SAP-Bestellnummer abgleichen"]
+    B --> C["Lieferanten-Bestellnummer erfassen"]
+    C --> D["Kurznummer, PIN und Produktionskennung erfassen"]
+    D --> E["Fahrzeugmodell prüfen"]
+    E --> F["Technische Codes einzeln abgleichen"]
+    F --> G["Menge prüfen"]
+    G --> H["Nettopreis und Zuschläge prüfen"]
+    H --> I["Währung und Zahlungsbedingungen prüfen"]
+    I --> J["Bestätigten Liefertermin prüfen"]
+    J --> K["Lieferadresse prüfen"]
+    K --> L["Änderungsstichtag erfassen"]
+    L --> M["GSR- und Zulassungsstatus prüfen"]
+    M --> N{"Abweichungen vorhanden"}
+    N -- Nein --> O["Als geprüft und ohne Abweichung kennzeichnen"]
+    O --> P["In SAP hochladen und Übersicht aktualisieren"]
+    N -- Ja --> Q["Abweichungsbearbeitung der AB starten"]
+```
+
+### 27. Abweichungen der AB abschließen
+
+```mermaid
+graph LR
+    A["Abweichung in der AB feststellen"] --> B{"Abweichungstyp"}
+    B -- Technische Konfiguration --> C["Durch Technik bewerten lassen"]
+    B -- Preis --> D["Preiserhöhung, Zuschläge und Rabatte prüfen"]
+    B -- Liefertermin --> E["Auswirkung auf SOP und Produktionsplanung bewerten"]
+    B -- Adresse oder Zahlung --> F["Vertragsbedingungen durch Beschaffung prüfen"]
+    C --> G["Entscheidung zur Behandlung treffen"]
+    D --> G
+    E --> G
+    F --> G
+    G --> H["Abweichungsliste an den Lieferanten senden"]
+    H --> I["Überarbeitete AB oder schriftliche Erläuterung anfordern"]
+    I --> J["Überarbeitete AB erhalten"]
+    J --> K["Vollständige Prüfung wiederholen"]
+    K --> L{"Abweichung geschlossen"}
+    L -- Nein --> A
+    L -- Ja --> M["Finale AB und Klärungsnachweise hochladen"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

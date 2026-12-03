@@ -65,3 +65,65 @@ graph LR
 <a id="c10"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Teil 9: Regelmäßige Aufgaben und Steuerung
+
+**Prozessziel:** Durch einen täglichen, wöchentlichen und monatlichen Arbeitsrhythmus stabile Abläufe und transparente Risiken sicherstellen.<br>
+**Hauptverantwortlich:** Verantwortliche für den Fahrgestellbeschaffungsprozess.<br>
+**Wichtige Kontrollen:** Aufgaben nachverfolgen und schließen, Risiken eskalieren, KPI auswerten und kontinuierlich verbessern.
+
+### 42. Täglicher Arbeitsablauf
+
+```mermaid
+graph LR
+    A["Lieferanten- und interne E-Mails prüfen"] --> B["Dringende Termin- und Qualitätsabweichungen bearbeiten"]
+    B --> C["Fahrgestellübersicht aktualisieren"]
+    C --> D["Projekte mit ausstehender Bestellung prüfen"]
+    D --> E["BANF mit ME57 prüfen"]
+    E --> F["Ausstehende Angebote nachverfolgen"]
+    F --> G["Ausstehende Bestellunterlagen nachverfolgen"]
+    G --> H["Ausstehende AB nachverfolgen"]
+    H --> I["Rechnungs- oder Preisprobleme bearbeiten"]
+    I --> J["Verantwortliche und nächste Wiedervorlage aktualisieren"]
+    J --> K["Tägliche Sicherung speichern"]
+```
+
+### 43. Wöchentlicher Arbeitsablauf
+
+```mermaid
+graph LR
+    A["Neue Projekte mit ausstehender Bestellung aufnehmen"] --> B["Bestellreife des Projekts prüfen"]
+    B --> C["Am Freitag aktuelle SOP aktualisieren"]
+    C --> D["Terminabweichung neu berechnen"]
+    D --> E["Fahrgestelle des nächsten Quartals herausfiltern"]
+    E --> F["Änderungsstichtage prüfen"]
+    F --> G["Risiken als Grün, Gelb, Orange oder Rot aktualisieren"]
+    G --> H["Orange und rote Projekte nachverfolgen"]
+    H --> I["Projekt und Produktionsplanung informieren"]
+    I --> J["Maßnahmen und nächsten Termin dokumentieren"]
+```
+
+### 44. Monatliche Managementprüfung
+
+```mermaid
+graph LR
+    A["Anzahl neuer Bestellungen erfassen"] --> B["Anzahl ausstehender AB erfassen"]
+    B --> C["Verspätete und vorzeitige Lieferungen erfassen"]
+    C --> D["Verweigerte Qualitätsfreigaben erfassen"]
+    D --> E["Konfigurations- und Preisabweichungen erfassen"]
+    E --> F["Pünktliche Lieferquote der Lieferanten berechnen"]
+    F --> G["Erstfreigabequote der Qualität berechnen"]
+    G --> H["Wiederkehrende Abweichungen identifizieren"]
+    H --> I{"Ursache intern oder beim Lieferanten"}
+    I -- Lieferant --> J["Verbesserungsmaßnahme für Lieferanten festlegen"]
+    I -- Intern --> K["Prozess und Prüfliste überarbeiten"]
+    J --> L["Verantwortliche und Frist festlegen"]
+    K --> L
+    L --> M["Wirksamkeit im Folgemonat prüfen"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

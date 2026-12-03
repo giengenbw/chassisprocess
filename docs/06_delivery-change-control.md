@@ -154,3 +154,144 @@ graph LR
 <a id="c7"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch · Teil 6: Termin- und Änderungssteuerung
+
+> **Prozessziel:** Lieferplan des Lieferanten, Projekt-SOP, Konfigurationsfixierung und Produktionsbedarf laufend aufeinander abstimmen.<br>
+> **Hauptverantwortlich:** Fahrgestellbeschaffung; beteiligt: Projekt, Planung, Technik und Lieferant.<br>
+> **Wichtige Kontrollen:** Wöchentliche Aktualisierung, Risikoeinstufung, schriftliche Änderungen, Eskalation und Abschluss.
+
+### 28. Wöchentliche Aktualisierung der Lieferterminsteuerung
+
+```mermaid
+graph LR
+    A["Freitags morgens aktuelle SOP abrufen"] --> B["In die Fahrgestellübersicht übernehmen"]
+    B --> C["Projekt-ID und PSP zuordnen"]
+    C --> D["SOP je Fahrgestell aktualisieren"]
+    D --> E["Aktuelle Liefertermine des Lieferanten eintragen"]
+    E --> F["Änderungsstichtag aktualisieren"]
+    F --> G["Aktuellen Fahrgestellstatus aktualisieren"]
+    G --> H["Verantwortliche und nächste Wiedervorlage aktualisieren"]
+    H --> I["Aktualisierte Version speichern"]
+    I --> J["Vorversion zur Nachverfolgung aufbewahren"]
+```
+
+### 29. Zu steuernde Projekte auswählen
+
+```mermaid
+graph LR
+    A["Fahrgestellübersicht auslesen"] --> B["Bestellte Projekte herausfiltern"]
+    B --> C["Stornierte Bestellungen ausschließen"]
+    C --> D["Endgültig abgeschlossene Projekte ausschließen"]
+    D --> E{"Fahrgestell bereits im lokalen Lager"}
+    E -- Ja --> F["Aus der Termin-Erinnerungsliste entfernen"]
+    E -- Nein --> G{"Fahrgestell bereits im festgelegten externen Lager"}
+    G -- Ja --> F
+    G -- Nein --> H["In der Steuerungsliste behalten"]
+    H --> I{"SOP liegt im kommenden Quartal"}
+    I -- Ja --> J["Als Schwerpunkt überwachen"]
+    I -- Nein --> K["Regulär überwachen"]
+```
+
+### 30. Lieferterminabweichung berechnen
+
+```mermaid
+graph LR
+    A["Aktuelles SOP-Datum abrufen"] --> B["Aktuelles voraussichtliches Ankunftsdatum abrufen"]
+    B --> C["Abweichung berechnen = SOP minus Ankunftsdatum"]
+    C --> D{"Ergebnis der Abweichung"}
+    D -- Positiv --> E["Fahrgestell trifft vor SOP ein"]
+    D -- Null --> F["Fahrgestell trifft am SOP-Tag ein"]
+    D -- Negativ --> G["Fahrgestell trifft nach SOP ein"]
+    E --> H{"Mehr als 30 Tage zu früh"}
+    H -- Nein --> I["In der Regel akzeptabel; weiter beobachten"]
+    H -- Ja --> J["Lager- und Kapitalbindung bewerten"]
+    G --> K{"Mindestens 14 Tage verspätet"}
+    K -- Nein --> L["Prüfen, ob die Produktion den Termin auffangen kann"]
+    K -- Ja --> M["Schwerwiegende Verspätung eskalieren"]
+```
+
+### 31. Lieferterminrisiken einstufen
+
+```mermaid
+graph LR
+    A["Lieferterminabweichung berechnet"] --> B{"Liefertermin vom Lieferanten bestätigt"}
+    B -- Nein --> C["Rotes Risiko"]
+    B -- Ja --> D{"SOP bereits beeinträchtigt"}
+    D -- Ja --> C
+    D -- Nein --> E{"Verspätung von mehr als 14 Tagen"}
+    E -- Ja --> F["Oranges Risiko"]
+    E -- Nein --> G{"Mehr als 30 Tage zu frühe Lieferung"}
+    G -- Ja --> F
+    G -- Nein --> H{"Änderungsstichtag steht kurz bevor"}
+    H -- Ja --> I["Gelbes Risiko"]
+    H -- Nein --> J["Grünes Risiko"]
+    C --> K["Sofort eskalieren und Alternativplan erstellen"]
+    F --> L["Schriftliche Korrekturmaßnahme und engmaschige Nachverfolgung"]
+    I --> M["Schriftlich bestätigen und nächsten Termin setzen"]
+    J --> N["Wöchentlich weiter überwachen"]
+```
+
+### 32. Liefertermin beim Lieferanten nachverfolgen und anpassen
+
+```mermaid
+graph LR
+    A["Fahrgestell mit gewünschter Vor- oder Rückverlegung identifizieren"] --> B["Projekt- und Bestelldaten vorbereiten"]
+    B --> C["Aktuelle SOP und Liefertermin nennen"]
+    C --> D["Neuen gewünschten Liefertermin nennen"]
+    D --> E["Schriftliche Anfrage an Lieferanten senden"]
+    E --> F{"Lieferant stimmt zu"}
+    F -- Ja --> G["Schriftliche Bestätigung einholen"]
+    G --> H["Übersicht und erforderliche SAP-Felder aktualisieren"]
+    F -- Nein --> I["Frühestmöglichen Termin und Begründung anfordern"]
+    I --> J["Auswirkung auf die Produktion bewerten"]
+    J --> K{"Projekt stimmt zu"}
+    K -- Ja --> L["Freigegebenen Termin dokumentieren"]
+    K -- Nein --> M["Management informieren und Alternativen prüfen"]
+    L --> H
+    M --> N["Bis zum Abschluss weiterverfolgen"]
+```
+
+### 33. Änderungsstichtag steuern
+
+```mermaid
+graph LR
+    A["Änderungsstichtag des Lieferanten abrufen"] --> B["Verbleibende Tage berechnen"]
+    B --> C{"Technische Fragen noch offen"}
+    C -- Nein --> D["Konfiguration als eingefroren kennzeichnen"]
+    C -- Ja --> E{"Stichtag steht kurz bevor"}
+    E -- Nein --> F["Interne Entscheidungsfrist setzen"]
+    F --> G["Bestätigung von Projekt und Technik nachverfolgen"]
+    E -- Ja --> H["Sofortige Eskalation senden"]
+    H --> I["Schnelle Entscheidung oder schriftliche Mitzeichnung organisieren"]
+    I --> J{"Entscheidung vor Stichtag möglich"}
+    J -- Ja --> K["Änderung formell beim Lieferanten einreichen"]
+    J -- Nein --> L["Kosten- und Terminrisiko nach Fristablauf bewerten"]
+    K --> M["Überarbeitete Unterlagen und Bestätigung einholen"]
+    L --> N["Management entscheidet über Annahme oder Ablehnung der Änderung"]
+```
+
+### 34. Konfigurationsänderung nach Bestellung steuern
+
+```mermaid
+graph LR
+    A["Antrag auf Konfigurationsänderung erhalten"] --> B["Antragsteller, Datum und Grund erfassen"]
+    B --> C["Aktuelle und gewünschte Konfiguration dokumentieren"]
+    C --> D["Technische Machbarkeit bewerten"]
+    D --> E["Umsetzbarkeit durch Lieferanten bewerten lassen"]
+    E --> F["Änderungskosten vom Lieferanten anfordern"]
+    F --> G["Auswirkung auf Liefertermin erläutern lassen"]
+    G --> H["Auswirkung auf GSR und Zulassung bewerten"]
+    H --> I{"Projekt und Technik stimmen zu"}
+    I -- Nein --> J["Schriftlich ablehnen und Vorgang schließen"]
+    I -- Ja --> K["Überarbeitete Bestellunterlagen einholen"]
+    K --> L["SAP-Bestellung ändern"]
+    L --> M["Erneute Freigabe durchführen"]
+    M --> N["Änderung dem Lieferanten formell bestätigen"]
+    N --> O["Überarbeitete AB einholen"]
+    O --> P["Übersicht und Projektakte aktualisieren"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

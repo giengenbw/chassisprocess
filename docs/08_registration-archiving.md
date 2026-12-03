@@ -78,3 +78,78 @@ graph LR
 <a id="c9"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Teil 8: Zulassungsunterlagen und Archivierung
+
+**Prozessziel:** Vollständige, durchsuchbare und revisionsfähige Fahrzeug- und Beschaffungsakten führen.<br>
+**Hauptverantwortlich:** Beschaffung und Dokumentationsverantwortliche.<br>
+**Wichtige Kontrollen:** Konsistente Zulassungsdaten, kontrollierte Versionen sowie Übereinstimmung zwischen SAP und Projektablage.
+
+### 39. Zulassungsunterlagen bearbeiten
+
+```mermaid
+graph LR
+    A["Zulassungsunterlagen zum Fahrzeug erhalten"] --> B["Eingangsdatum erfassen"]
+    B --> C["VIN prüfen"]
+    C --> D["Fahrzeugmodell prüfen"]
+    D --> E["Projektzuordnung prüfen"]
+    E --> F{"Angaben stimmen überein"}
+    F -- Nein --> G["Weiterleitung der Unterlagen sperren"]
+    G --> H["Lieferanten um Korrektur bitten"]
+    H --> C
+    F -- Ja --> I["Elektronische Kopie scannen und speichern"]
+    I --> J["Original an autorisierte Stelle übergeben"]
+    J --> K["Zulassungsverantwortliche per E-Mail informieren"]
+    K --> L["In SAP hochladen und Übersicht aktualisieren"]
+```
+
+### 40. Dokumente archivieren
+
+```mermaid
+graph LR
+    A["Neues Dokument erstellen oder erhalten"] --> B["Datum und Projektkennzeichen ergänzen"]
+    B --> C["Dokumenttyp und Version kennzeichnen"]
+    C --> D["Im passenden Projektunterordner speichern"]
+    D --> E{"Wichtiges Beschaffungsdokument"}
+    E -- Ja --> F["Als SAP-Bestellanhang hochladen"]
+    E -- Nein --> G["Im Projektordner aufbewahren"]
+    F --> H{"PSP-Zuordnung erforderlich"}
+    H -- Ja --> I["Projekt mit CV01N zuordnen"]
+    H -- Nein --> J["Lesbarkeit des Anhangs prüfen"]
+    I --> J
+    G --> J
+    J --> K["Vorhandene ältere Version prüfen"]
+    K --> L["Ältere Version kennzeichnen oder ungültig setzen"]
+    L --> M["Archivierung dokumentieren"]
+```
+
+### 41. Vollständigkeit des Projektabschlusses prüfen
+
+```mermaid
+graph LR
+    A["Abschluss des Fahrgestellbeschaffungsprojekts vorbereiten"] --> B{"Finales Angebot archiviert"}
+    B -- Nein --> B1["Finales Angebot ergänzen"]
+    B1 --> B
+    B -- Ja --> C{"Unterzeichnete Bestellung archiviert"}
+    C -- Nein --> C1["Unterzeichnete Bestellung ergänzen"]
+    C1 --> C
+    C -- Ja --> D{"Finale AB archiviert"}
+    D -- Nein --> D1["Finale AB ergänzen"]
+    D1 --> D
+    D -- Ja --> E{"Termin- und Änderungsverlauf vollständig"}
+    E -- Nein --> E1["Historie ergänzen"]
+    E1 --> E
+    E -- Ja --> F{"Lieferschein und Qualitätsfreigabe archiviert"}
+    F -- Nein --> F1["Unterlagen zu Wareneingang und Qualität ergänzen"]
+    F1 --> F
+    F -- Ja --> G{"Status der Zulassungsunterlagen eindeutig"}
+    G -- Nein --> G1["Zulassungsunterlagen nachverfolgen"]
+    G1 --> G
+    G -- Ja --> H["Projektunterlagen vollständig abschließen"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

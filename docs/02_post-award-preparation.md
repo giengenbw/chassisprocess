@@ -93,3 +93,91 @@ graph LR
 <a id="c3"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Teil 2: Beschaffungsvorbereitung nach Zuschlag
+
+**Prozessziel:** Den Zuschlag in eine ausführbare und eindeutige Bestellgrundlage überführen.<br>
+**Hauptverantwortlich:** Fahrgestellbeschaffung; beteiligt: Projekt, Technik und Lieferant.<br>
+**Wichtige Kontrolle:** Abschließende technische Prüfung, finales Angebot und Bestellunterlagen müssen übereinstimmen.
+
+### 11. Projektordnerstruktur nach Zuschlag
+
+```mermaid
+graph LR
+    A["Projektzuschlag bestätigen"] --> B["Offiziellen Hauptordner für die Beschaffung anlegen"]
+    B --> C["01 Abschließende technische Prüfung"]
+    B --> D["02 Finales Lieferantenangebot"]
+    B --> E["03 Budget und Vorkalkulation"]
+    B --> F["04 Formelle Bestellunterlagen"]
+    B --> G["05 Interne Klärungen"]
+    B --> H["06 Klärungen mit dem Lieferanten"]
+    B --> I["07 Unterzeichnete Bestellung"]
+    B --> J["08 Auftragsbestätigung AB"]
+    B --> K["09 Liefertermine und Konfigurationsänderungen"]
+    B --> L["10 Wareneingang und Qualität"]
+    B --> M["11 Zulassungsunterlagen"]
+```
+
+### 12. Abschließende technische Fahrgestellprüfung erhalten
+
+```mermaid
+graph LR
+    A["E-Mail mit abschließender technischer Prüfung erhalten"] --> B["Projekt und Fahrzeug bestätigen"]
+    B --> C["Projekt-ID und PSP bestätigen"]
+    C --> D["E-Mail und Anhänge speichern"]
+    D --> E["Finales Angebot kopieren"]
+    E --> F["Budget oder Vorkalkulation kopieren"]
+    F --> G["Konfiguration der Prüfung mit dem Angebot vergleichen"]
+    G --> H{"Neue oder entfallende Konfigurationen gefunden"}
+    H -- Ja --> I["Mit Technik oder Projektleitung abstimmen"]
+    I --> J["Ergebnis dokumentieren"]
+    J --> K["Finale Beschaffungsgrundlage erstellen"]
+    H -- Nein --> K
+```
+
+### 13. Formelle Bestellunterlagen beim Lieferanten anfordern
+
+```mermaid
+graph LR
+    A["Finale Beschaffungsgrundlage erstellen"] --> B["E-Mail an den Lieferanten vorbereiten"]
+    B --> C["Abschließende technische Prüfung anhängen"]
+    C --> D["Fahrzeugtyp und Projekt-ID angeben"]
+    D --> E["Gewünschtes Ankunftsdatum angeben"]
+    E --> F["Endgültige Lieferadresse angeben"]
+    F --> G{"Erstlieferung an einen externen Umrüster"}
+    G -- Ja --> H["Erste Lieferadresse und anschließende Transportverantwortung angeben"]
+    G -- Nein --> I["Direkten Lieferort angeben"]
+    H --> J["Bestellunterlagen auf Basis der finalen Prüfung anfordern"]
+    I --> J
+    J --> K["Fortlaufende Zulassungs- und GSR-Konformität angeben"]
+    K --> L["E-Mail senden"]
+    L --> M["Gesendete E-Mail speichern"]
+```
+
+### 14. Formelle Bestellunterlagen prüfen
+
+```mermaid
+graph LR
+    A["Formelle Bestellunterlagen erhalten"] --> B["Fahrzeugmodell und Fahrgestellparameter prüfen"]
+    B --> C["Technische Codes einzeln abgleichen"]
+    C --> D["Konfigurationsbeschreibung prüfen"]
+    D --> E["Menge prüfen"]
+    E --> F["Netto-Einkaufspreis prüfen"]
+    F --> G["Einmalige Kosten prüfen"]
+    G --> H["Ankunftsdatum prüfen"]
+    H --> I["Lieferadresse prüfen"]
+    I --> J["Zahlungsbedingungen prüfen"]
+    J --> K["Änderungsstichtag prüfen"]
+    K --> L["GSR- und Zulassungsanforderungen prüfen"]
+    L --> M{"Mit finaler Prüfung und Angebot konsistent"}
+    M -- Nein --> N["Abweichungsliste erstellen"]
+    N --> O["Lieferant überarbeitet die Bestellunterlagen"]
+    O --> A
+    M -- Ja --> P["SAP-Bestellung freigeben"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

@@ -197,3 +197,185 @@ graph LR
 <a id="c2"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch · Teil 1: Anfrage und Budget
+
+> **Prozessziel:** Eine technisch vollständige, kaufmännisch vergleichbare und nachvollziehbare Beschaffungsgrundlage erstellen.<br>
+> **Hauptverantwortlich:** Fahrgestellbeschaffung; beteiligt: Projekt, Technik und Ausschreibung.<br>
+> **Wichtige Kontrollen:** Vollständigkeit der Unterlagen, konsistente Konfiguration, Angebotsgültigkeit und dokumentierte Risikoannahmen.
+
+### 3. Vollständigkeit der Anfrageunterlagen prüfen
+
+```mermaid
+graph LR
+    A["Anfrage erhalten"] --> B{"Projektname und Projekt-ID vorhanden"}
+    B -- Nein --> B1["Fehlende Projektdaten beim Anforderer anfordern"]
+    B1 --> B
+    B -- Ja --> C{"Technische Fahrgestellspezifikation vorhanden"}
+    C -- Nein --> C1["Spezifikation bei der Technik anfordern"]
+    C1 --> C
+    C -- Ja --> D{"Pflichtcodes vorhanden"}
+    D -- Nein --> D1["Alle erforderlichen Konfigurationen bestätigen"]
+    D1 --> D
+    D -- Ja --> E{"Ausschlusscodes vorhanden"}
+    E -- Nein --> E1["Nicht zulässige Konfigurationen bestätigen"]
+    E1 --> E
+    E -- Ja --> F{"Angebotsfrist vorhanden"}
+    F -- Nein --> F1["Frist beim Anforderer bestätigen"]
+    F1 --> F
+    F -- Ja --> G{"Gewünschter Liefertermin oder SOP vorhanden"}
+    G -- Nein --> G1["Mit Projekt oder Planung abstimmen"]
+    G1 --> G
+    G -- Ja --> H{"GSR- und Zulassungsanforderungen geklärt"}
+    H -- Nein --> H1["Gesetzliche Anforderungen mit Technik klären"]
+    H1 --> H
+    H -- Ja --> I["Unterlagen vollständig; Anfrage kann versendet werden"]
+```
+
+### 4. Anfrageordner anlegen und benennen
+
+```mermaid
+graph LR
+    A["Fahrzeugtyp ermitteln"] --> B["Projektstandort oder Kundenkürzel ermitteln"]
+    B --> C["Projekt-ID ermitteln"]
+    C --> D["PSP-Hauptnummer ermitteln"]
+    D --> E["Lieferantenkürzel ermitteln"]
+    E --> F["Ordnernamen zusammensetzen"]
+    F --> G["Fahrzeugtyp + Standort + A-Projekt-ID + P-PSP-Nummer + Lieferantenkürzel"]
+    G --> H["Anfrageordner anlegen"]
+    H --> I["Interne Bedarfs-E-Mail speichern"]
+    I --> J["Technische Spezifikation speichern"]
+    J --> K["Ausschreibungs- oder Bedarfsunterlagen speichern"]
+    K --> L["Gesamte externe Korrespondenz speichern"]
+```
+
+### 5. Anfrage an Lieferanten versenden
+
+```mermaid
+graph LR
+    A["Lieferantenkontakt auswählen"] --> B["Lieferantenunternehmen und Region prüfen"]
+    B --> C["Anfrage-E-Mail erstellen"]
+    C --> D["Technische Spezifikation anhängen"]
+    D --> E["Bedarfsliste oder Ausschreibungsunterlagen anhängen"]
+    E --> F["Auf erforderliche Pflichtcodes hinweisen"]
+    F --> G["Auf ausgeschlossene Codes hinweisen"]
+    G --> H["GSR-Anforderungen verbindlich angeben"]
+    H --> I["Angebotsfrist angeben"]
+    I --> J["Gewünschten Liefertermin und Lieferort angeben"]
+    J --> K["Erstparametrierungs- und Einmalkosten separat ausweisen lassen"]
+    K --> L["Interne Anforderer in Kopie setzen"]
+    L --> M["E-Mail senden"]
+    M --> N["E-Mail im Anfrageordner speichern"]
+```
+
+### 6. Angebote nachverfolgen
+
+```mermaid
+graph LR
+    A["Versanddatum der Anfrage erfassen"] --> B["Angebotsfrist erfassen"]
+    B --> C{"Angebot vor Frist erhalten"}
+    C -- Ja --> D["Eingangsdatum des Angebots erfassen"]
+    D --> E["Angebotsprüfung starten"]
+    C -- Nein --> F["Erste Erinnerung senden"]
+    F --> G["Erinnerungsdatum und Lieferantenantwort dokumentieren"]
+    G --> H{"Lieferant nennt verbindlichen Abgabetermin"}
+    H -- Ja --> I["Zugesagten Termin erfassen"]
+    I --> J{"Angebot bis zum zugesagten Termin erhalten"}
+    J -- Ja --> D
+    J -- Nein --> K["Zweite Erinnerung senden und eskalieren"]
+    H -- Nein --> K
+    K --> L["Projekt- oder Ausschreibungsverantwortliche über Risiko informieren"]
+    L --> C
+```
+
+### 7. Technische Angebotsprüfung
+
+```mermaid
+graph LR
+    A["Lieferantenangebot erhalten"] --> B["Fahrzeugmodell prüfen"]
+    B --> C["Antriebsart und Achskonfiguration prüfen"]
+    C --> D["Radstand und Gesamtgewicht prüfen"]
+    D --> E["Motor- und Abgaskonfiguration prüfen"]
+    E --> F["Pflichtcodes einzeln abgleichen"]
+    F --> G{"Alle Pflichtcodes enthalten"}
+    G -- Nein --> G1["In Ergänzungsliste aufnehmen"]
+    G -- Ja --> H["Ausschlusscodes einzeln abgleichen"]
+    G1 --> H
+    H --> I{"Ausschlusscode enthalten"}
+    I -- Ja --> I1["In Streichliste aufnehmen"]
+    I -- Nein --> J["Alle Anforderungen der technischen Spezifikation prüfen"]
+    I1 --> J
+    J --> K{"Widerspruch in Beschreibung oder Code"}
+    K -- Ja --> K1["In Änderungs- oder Klärungsliste aufnehmen"]
+    K -- Nein --> L["Technische Prüfung abgeschlossen"]
+    K1 --> L
+```
+
+### 8. Kaufmännische Angebotsprüfung
+
+```mermaid
+graph LR
+    A["Technische Prüfung abgeschlossen"] --> B["Angebotsmenge prüfen"]
+    B --> C["Netto-Einzelpreis prüfen"]
+    C --> D["Rabatte und Zuschläge prüfen"]
+    D --> E["Erstparametrierungskosten prüfen"]
+    E --> F["Transportkosten prüfen"]
+    F --> G["Währung und Steuerbasis prüfen"]
+    G --> H["Zahlungsbedingungen prüfen"]
+    H --> I["Angebotsgültigkeit prüfen"]
+    I --> J["Lieferzeit und deren Berechnungsbeginn prüfen"]
+    J --> K["Lieferort prüfen"]
+    K --> L{"Preisanpassungsklausel oder Vorbehalt vorhanden"}
+    L -- Ja --> M["Kaufmännisches Risiko dokumentieren"]
+    L -- Nein --> N["Kaufmännische Prüfung abgeschlossen"]
+    M --> N
+```
+
+### 9. Angebotsabweichungen behandeln
+
+```mermaid
+graph LR
+    A["Technische und kaufmännische Abweichungen zusammenfassen"] --> B["Als Ergänzung klassifizieren"]
+    A --> C["Als Streichung klassifizieren"]
+    A --> D["Als Änderung klassifizieren"]
+    A --> E["Als intern zu klären klassifizieren"]
+    E --> F["Entscheidung von Technik oder Projektleitung einholen"]
+    F --> G["Schriftliche Entscheidung erhalten"]
+    B --> H["Abweichungsliste für Lieferanten erstellen"]
+    C --> H
+    D --> H
+    G --> H
+    H --> I["Überarbeitung beim Lieferanten anfordern"]
+    I --> J["Überarbeitetes Angebot erhalten"]
+    J --> K["Vollständige technische Prüfung wiederholen"]
+    K --> L["Vollständige kaufmännische Prüfung wiederholen"]
+    L --> M{"Weitere Abweichungen vorhanden"}
+    M -- Ja --> A
+    M -- Nein --> N["Finales gültiges Angebot festlegen"]
+```
+
+### 10. Budget und Vorkalkulation erstellen
+
+```mermaid
+graph LR
+    A["Finales Angebot freigegeben"] --> B["Budgetvorlage für Fahrgestelle öffnen"]
+    B --> C["Lieferant und Fahrzeugmodell eintragen"]
+    C --> D["Menge und Netto-Einzelpreis eintragen"]
+    D --> E["Zuschläge und Einmalkosten eintragen"]
+    E --> F["Lieferzeit und Angebotsgültigkeit eintragen"]
+    F --> G["Zusätzliche Lieferantenoptionen eintragen"]
+    G --> H["Preisgrundlage und Annahmen dokumentieren"]
+    H --> I["Finales Angebot beifügen"]
+    I --> J["Vollständige Bedarfsliste beifügen"]
+    J --> K["Technische Spezifikation beifügen"]
+    K --> L["Wichtige Klärungen beifügen"]
+    L --> M["An Ausschreibungs- oder Projektleitung senden"]
+    M --> N["Vorkalkulation und E-Mail speichern"]
+    N --> O{"Projekt wird fortgeführt"}
+    O -- Nein --> P["In den Ordner für geschlossene Projekte verschieben"]
+    O -- Ja --> Q["Beschaffungsstart nach Zuschlag abwarten"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

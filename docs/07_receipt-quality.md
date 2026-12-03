@@ -98,3 +98,96 @@ graph LR
 <a id="c8"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Teil 7: Wareneingang, Einlagerung und Qualität
+
+**Prozessziel:** Sicherstellen, dass Identität, Konfiguration, Status und Unterlagen des gelieferten Fahrgestells den Bestellanforderungen entsprechen.<br>
+**Hauptverantwortlich:** Logistik und Qualität; die Beschaffung schließt Lieferantenabweichungen.<br>
+**Wichtige Kontrollen:** VIN-Abgleich, Systemdaten, Qualitätsfreigabe und Korrektur von Nichtkonformitäten.
+
+### 35. Wareneingang identifizieren und Übersicht aktualisieren
+
+```mermaid
+graph LR
+    A["Ankunftsmeldung der Logistik erhalten"] --> B["Lieferschein und Fahrzeuginformation prüfen"]
+    B --> C["Mit Lieferanten-Bestellnummer abgleichen"]
+    C --> D["Mit Projekt-ID oder Standort gegenprüfen"]
+    D --> E["Mit VIN abschließend bestätigen"]
+    E --> F{"Eindeutig zugeordnet"}
+    F -- Nein --> G["Einlagerung aussetzen und Identität klären"]
+    G --> C
+    F -- Ja --> H["Status auf eingelagert setzen"]
+    H --> I["Tatsächliches Ankunftsdatum erfassen"]
+    I --> J["VIN erfassen"]
+    J --> K["Kalenderwoche der letzten Änderung aktualisieren"]
+    K --> L["Lieferschein als PDF speichern"]
+```
+
+### 36. SAP-Stammdaten bei Wareneingang pflegen
+
+```mermaid
+graph LR
+    A["Fahrgestellmaterialnummer ermitteln"] --> B["Material mit MM03 anzeigen"]
+    B --> C["Änderungsinformationen prüfen"]
+    C --> D{"Klassensicht erweitern"}
+    D -- Ja --> E["MM01 gemäß Berechtigung verwenden"]
+    D -- Nein --> F["Vorhandene Klassifizierungsdaten öffnen"]
+    E --> F
+    F --> G["VIN pflegen"]
+    G --> H["Lieferanten-Bestellnummer pflegen"]
+    H --> I["Projektzuordnung pflegen"]
+    I --> J["Kundenbeistellung oder Eigentum pflegen"]
+    J --> K["Programmnummer im Projektsystem suchen"]
+    K --> L["Programmnummer und Standort eintragen"]
+    L --> M["Daten gegenprüfen"]
+    M --> N["Speichern"]
+```
+
+### 37. Qualitätsprüfung bei Ankunft
+
+```mermaid
+graph LR
+    A["Wareneingang des Fahrgestells erfasst"] --> B["Qualität über die Prüfung informieren"]
+    B --> C["Lieferschein und Bestellgrundlage beifügen"]
+    C --> D["VIN prüfen"]
+    D --> E["Fahrzeugmodell und technische Konfiguration prüfen"]
+    E --> F["Konfiguration mit AB abgleichen"]
+    F --> G["Äußeren Zustand und Transportschäden prüfen"]
+    G --> H["Mitgelieferte Dokumente prüfen"]
+    H --> I["Gesetzliche und Zulassungsanforderungen prüfen"]
+    I --> J{"Alle Anforderungen erfüllt"}
+    J -- Ja --> K["Qualitätsfreigabe erteilen"]
+    K --> L["Übersicht und Projektstatus aktualisieren"]
+    J -- Nein --> M["Sperrvermerk erstellen"]
+```
+
+### 38. Abweichung bei verweigerter Qualitätsfreigabe behandeln
+
+```mermaid
+graph LR
+    A["Qualitätsfreigabe verweigert"] --> B["Abweichung eindeutig beschreiben"]
+    B --> C{"Abweichungskategorie"}
+    C -- Fehlende Konfiguration --> D["Verantwortung anhand Bestellung und AB prüfen"]
+    C -- Falsche Konfiguration --> E["Produktionsabweichung des Lieferanten prüfen"]
+    C -- Transportschaden --> F["Logistikverantwortung und Fotos prüfen"]
+    C -- Fehlende Dokumente --> G["Dokumente nachfordern"]
+    C -- Falsche Systemdaten --> H["Stammdaten intern korrigieren"]
+    D --> I["Nachweise zusammenstellen"]
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I --> J["Schriftliche Abweichungsmeldung an Lieferanten senden"]
+    J --> K["Maßnahme, Verantwortung, Frist und Kosten festlegen"]
+    K --> L["Korrektur oder Nachlieferung durchführen"]
+    L --> M["Erneute Qualitätsprüfung durchführen"]
+    M --> N{"Prüfung bestanden"}
+    N -- Nein --> J
+    N -- Ja --> O["Formell freigeben und Abweichung schließen"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

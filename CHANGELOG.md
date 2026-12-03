@@ -1,5 +1,12 @@
 # 变更记录
 
+## V10.2
+
+- 11个流程模块及治理附录均新增完整德文版本；每份文档统一采用中文在前、德文在后的结构。
+- Mermaid流程图、治理表格、KPI定义和发布前清单均提供德文对应内容。
+- Alle elf Prozessmodule und der Governance-Anhang enthalten jetzt vollständige deutsche Fassungen. Die Dokumente sind einheitlich aufgebaut: zuerst Chinesisch, danach Deutsch.
+- Mermaid-Diagramme, Governance-Tabellen, KPI-Definitionen und die Checkliste vor Veröffentlichung wurden ebenfalls ins Deutsche übertragen.
+
 ## V10.1
 
 - README 重构为中文完整置顶、德文完整置后的双语入口，并补充双语流程导航。

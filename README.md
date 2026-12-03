@@ -12,7 +12,7 @@
   ![Language](https://img.shields.io/badge/语言-中文%20%7C%20Deutsch-315A78?style=for-the-badge)
   ![Process](https://img.shields.io/badge/流程-端到端-167D5A?style=for-the-badge)
   ![Docs](https://img.shields.io/badge/文档-Markdown-6B7280?style=for-the-badge)
-  ![Version](https://img.shields.io/badge/版本-V10.1-8A5A2B?style=for-the-badge)
+  ![Version](https://img.shields.io/badge/版本-V10.2-8A5A2B?style=for-the-badge)
 </div>
 
 <p align="center">
@@ -26,6 +26,8 @@
 ## 中文
 
 本仓库是底盘采购全生命周期的流程入口，覆盖从项目需求、询价与预算，到 SAP 下单、交期管控、到货质量、注册归档和结案改进。流程按模块拆分，便于快速查阅、职责协同和受控维护。
+
+每个流程模块均按“中文完整在前、德文完整在后”的顺序编排；流程图、治理表格和检查清单也提供对应德文版本。
 
 ### 流程全景
 
@@ -90,6 +92,8 @@ graph LR
 
 Dieses Repository ist der Prozesseinstieg für den gesamten Beschaffungszyklus von Fahrgestellen. Es umfasst den Projektbedarf, die Anfrage und Budgetierung, die SAP-Bestellung, die Terminsteuerung, den Wareneingang und die Qualitätsfreigabe sowie Zulassungsunterlagen, Archivierung und Projektabschluss. Die Prozesse sind in Module gegliedert, damit sie gezielt nachgeschlagen, abgestimmt und versioniert gepflegt werden können.
 
+Jedes Prozessmodul ist vollständig zuerst auf Chinesisch und danach auf Deutsch aufgebaut. Prozessdiagramme, Governance-Tabellen und Checklisten sind ebenfalls zweisprachig verfügbar.
+
 ### Prozessübersicht
 
 ```mermaid
@@ -126,5 +130,5 @@ graph LR
 Die zweisprachige Navigation führt zu den modularen Prozessdokumenten im Ordner `docs/`. Die Governance-Regeln und die Änderungshistorie gelten für das gesamte Repository.
 
 <p align="center">
-  <sub>Prozessstandard für die Fahrgestellbeschaffung · Chinese / Deutsch · Version V10.1</sub>
+  <sub>Prozessstandard für die Fahrgestellbeschaffung · Chinese / Deutsch · Version V10.2</sub>
 </p>

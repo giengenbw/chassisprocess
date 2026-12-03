@@ -169,3 +169,159 @@ graph LR
 <a id="c4"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch · Teil 3: SAP-Bestellung
+
+> **Prozessziel:** Eine korrekte, freigegebene und revisionsfähige Beschaffungsverpflichtung in SAP anlegen.<br>
+> **Hauptverantwortlich:** Fahrgestellbeschaffung; Freigabe durch autorisierte Freigabeperson.<br>
+> **Wichtige Kontrollen:** Lieferantenunternehmen, BANF/PSP, Preis, Steuerkennzeichen, Liefertermin, Adresse und Texte.
+
+### 15. Daten vor der SAP-Bestellung vorbereiten
+
+```mermaid
+graph LR
+    A["Projekt-ID und PSP ermitteln"] --> B["BANF in CJ20N suchen"]
+    B --> C["BANF-Nummer und Positionsnummer erfassen"]
+    C --> D["CJ20N schließen und Projekt freigeben"]
+    D --> E["Lieferantenunternehmen bestätigen"]
+    E --> F["Richtige Niederlassung bestätigen"]
+    F --> G["Einkaufsorganisation und Einkäufergruppe bestätigen"]
+    G --> H["Werk und Materialnummer bestätigen"]
+    H --> I["Menge und Mengeneinheit bestätigen"]
+    I --> J["Nettopreis, Währung und Preiseinheit bestätigen"]
+    J --> K["Steuerkennzeichen bestätigen"]
+    K --> L["Ankunftsdatum bestätigen"]
+    L --> M["Lieferadresse bestätigen"]
+    M --> N["Zahlungsbedingungen bestätigen"]
+    N --> O["Datenvorbereitung abgeschlossen"]
+```
+
+### 16. Lieferant und Niederlassung auswählen
+
+```mermaid
+graph LR
+    A["Kopf des finalen Angebots prüfen"] --> B["Rechnungs- und Vertragspartner bestätigen"]
+    B --> C["Adresse des Lieferantenkontakts prüfen"]
+    C --> D["Gebiet der Lieferverantwortung prüfen"]
+    D --> E["Lieferanten in SAP suchen"]
+    E --> F{"Mehrere Niederlassungen gefunden"}
+    F -- Ja --> G["Name, Adresse und Lieferantennummer einzeln abgleichen"]
+    F -- Nein --> H["Eindeutigen Lieferanten auswählen"]
+    G --> I["Niederlassung passend zum Angebot auswählen"]
+    H --> J["Erneut abgleichen"]
+    I --> J
+    J --> K{"Unternehmen vollständig identisch"}
+    K -- Nein --> L["Bestellung stoppen und Sachverhalt klären"]
+    K -- Ja --> M["Bestellung weiter anlegen"]
+```
+
+### 17. Ankunftsdatum festlegen
+
+```mermaid
+graph LR
+    A["Aktuelle Projekt-SOP ermitteln"] --> B["Standardbedarfstag berechnen: SOP minus 14 Tage"]
+    B --> C["Vom Lieferanten bestätigbaren Liefertermin einholen"]
+    C --> D{"Liefertermin erfüllt Bedarfstag"}
+    D -- Ja --> E["Freigegebenen Bedarfstag oder Bestätigungstag verwenden"]
+    D -- Nein --> F["Verspätungsabweichung berechnen"]
+    F --> G["Projektleitung und Produktionsplanung informieren"]
+    G --> H{"Produktion akzeptiert den Termin"}
+    H -- Nein --> I["Frühere Lieferung oder Alternativplan anfordern"]
+    H -- Ja --> J["Schriftliche Zustimmung einholen"]
+    I --> K["Eskalation und Lieferantenzusage dokumentieren"]
+    J --> L["Freigegebenen Liefertermin verwenden"]
+    K --> L
+    E --> M["SAP-Feld Delivery date befüllen"]
+    L --> M
+```
+
+### 18. SAP-Bestellung anlegen
+
+```mermaid
+graph LR
+    A["ME21N öffnen"] --> B["BANF und Positionsnummer referenzieren"]
+    B --> C["Bestellart auswählen"]
+    C --> D["Richtigen Lieferanten auswählen"]
+    D --> E["Organisationsdaten prüfen"]
+    E --> F["Material und Menge prüfen"]
+    F --> G["Nettopreis und Steuerkennzeichen erfassen"]
+    G --> H["Ankunftsdatum erfassen"]
+    H --> I["Lieferadresse erfassen"]
+    I --> J["Externen Kopftext pflegen"]
+    J --> K["Interne Kopfnotiz pflegen"]
+    K --> L["Kurztext pflegen"]
+    L --> M["Langtext der Position pflegen"]
+    M --> N["PSP und Kontierung prüfen"]
+    N --> O["Zahlungsbedingungen prüfen"]
+    O --> P["Prüfung vor dem Speichern durchführen"]
+    P --> Q{"Fehler oder Warnungen vorhanden"}
+    Q -- Ja --> R["Einträge einzeln korrigieren"]
+    R --> P
+    Q -- Nein --> S["Bestellung speichern"]
+    S --> T["Bestellnummer beginnend mit 4500 erfassen"]
+```
+
+### 19. Texte der SAP-Bestellung pflegen
+
+```mermaid
+graph LR
+    A["Externen Kopftext pflegen"] --> B["Fahrzeug oder Projektstandort angeben"]
+    B --> C["Projekt-ID und PSP-Hauptnummer angeben"]
+    C --> D["Anforderungen an die Auftragsbestätigung nennen"]
+    D --> E["Besondere Liefer- oder Compliance-Anforderungen nennen"]
+    E --> F["Interne Kopfnotiz pflegen"]
+    F --> G["Offer-Betrag"]
+    G --> H["Order-Betrag"]
+    H --> I["Sale-Betrag"]
+    I --> J["SOP eintragen"]
+    J --> K["Delivery date eintragen"]
+    K --> L["SOP-Anpassung erläutern"]
+    L --> M["Zahlung 30 Tage nach Fahrgestellanlieferung eintragen"]
+    M --> N["Kurztext pflegen"]
+    N --> O["Projektstandort / Projekt-ID / PSP-Hauptnummer"]
+```
+
+### 20. Offer-, Order- und Sale-Preis prüfen
+
+```mermaid
+graph LR
+    A["Offer aus dem finalen Angebot übernehmen"] --> B["Order aus den Bestellunterlagen übernehmen"]
+    B --> C["Sale aus dem Kundenauftrag übernehmen"]
+    C --> D["Offer und Order vergleichen"]
+    D --> E{"Offer und Order stimmen überein"}
+    E -- Nein --> F["Konfigurationsänderung, Preiserhöhung oder Zuschlag klären"]
+    E -- Ja --> G["Order und Sale vergleichen"]
+    F --> H["Schriftliche Erläuterung oder Freigabe einholen"]
+    H --> G
+    G --> I{"Sale liegt unter Order"}
+    I -- Ja --> J["Bestellung aussetzen und Projektleitung informieren"]
+    J --> K["Verkaufsdaten oder freigegebenen Verlust bestätigen"]
+    K --> L["Entscheidung dokumentieren"]
+    I -- Nein --> M["Preisprüfung bestanden"]
+    L --> M
+```
+
+### 21. Bestellung nach dem Speichern prüfen und Anhänge hochladen
+
+```mermaid
+graph LR
+    A["ME21N-Speicherung erfolgreich"] --> B["Automatische System-E-Mail nur an internes Postfach"]
+    B --> C["ME21N verlassen"]
+    C --> D["ME23N öffnen"]
+    D --> E["Lieferant und Bestellnummer prüfen"]
+    E --> F["Material, Menge und Nettopreis prüfen"]
+    F --> G["Steuerkennzeichen, Liefertermin und Adresse prüfen"]
+    G --> H["Texte und PSP prüfen"]
+    H --> I{"Prüfung bestanden"}
+    I -- Nein --> J["Bestellung ändern und erneut prüfen"]
+    J --> D
+    I -- Ja --> K["Finales Angebot hochladen"]
+    K --> L["Formelle Bestellunterlagen hochladen"]
+    L --> M["Abschließende technische Prüfung hochladen"]
+    M --> N["Wichtige Klärungs-E-Mails hochladen"]
+    N --> O["Fahrgestell-Bestellübersicht aktualisieren"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

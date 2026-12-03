@@ -69,3 +69,69 @@ graph LR
 <a id="c5"></a>
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch
+
+### Teil 4: Freigabe und formelle Bestellung
+
+**Prozessziel:** Externe Bestellungen erst nach erteilter Freigabe korrekt versenden und rechtssicher sowie revisionsfähig dokumentieren.<br>
+**Hauptverantwortlich:** Beschaffung und autorisierte Freigabeperson.<br>
+**Wichtige Kontrollen:** Funktionstrennung, vollständige Unterschriften, konsistente Anhänge und korrekte Empfänger.
+
+### 22. Unterlagen für die Unterschrift vorbereiten
+
+```mermaid
+graph LR
+    A["SAP-Bestellung erfolgreich geprüft"] --> B["Finales SAP-Bestelldokument erstellen"]
+    B --> C["Formelle Bestellunterlagen drucken oder speichern"]
+    C --> D["Projektinformationsblatt erstellen"]
+    D --> E["Projekt, Projekt-ID und Marke oder Standort eintragen"]
+    E --> F["SAP-Bestellnummer eintragen"]
+    F --> G["Offer, Order oder Sale eintragen"]
+    G --> H["Bestelländerung eintragen"]
+    H --> I["SOP und Ankunftsdatum eintragen"]
+    I --> J["Zahlungsbedingungen eintragen"]
+    J --> K["Vollständiges Unterschriftenpaket zusammenstellen"]
+```
+
+### 23. Freigabeprozess
+
+```mermaid
+graph LR
+    A["Unterschriftenpaket einreichen"] --> B["Autorisierte Freigabeperson prüft"]
+    B --> C{"Technische Grundlage vollständig"}
+    C -- Nein --> D["Zur Ergänzung technischer Unterlagen zurückgeben"]
+    D --> A
+    C -- Ja --> E{"Preis angemessen"}
+    E -- Nein --> F["Zur Erläuterung der Preisabweichung zurückgeben"]
+    F --> A
+    E -- Ja --> G{"Liefertermin und Zahlungsbedingungen akzeptabel"}
+    G -- Nein --> H["Zur erneuten Abstimmung zurückgeben"]
+    H --> A
+    G -- Ja --> I["Unterschrift abschließen"]
+    I --> J["SAP-Freigabe abschließen"]
+    J --> K["Unterzeichnete Fassung scannen oder speichern"]
+```
+
+### 24. Formelle Bestellung versenden
+
+```mermaid
+graph LR
+    A["Freigabe und Unterschrift abgeschlossen"] --> B["Bestell-E-Mail an den Lieferanten erstellen"]
+    B --> C["Unterzeichnete Bestellunterlagen anhängen"]
+    C --> D["SAP-Bestellung anhängen"]
+    D --> E["Fahrzeug, Projekt und Bestellnummer angeben"]
+    E --> F["Ankunftsdatum und Lieferort angeben"]
+    F --> G["Lieferanten zur Produktionsplanung auffordern"]
+    G --> H["Auftragsbestätigung AB anfordern"]
+    H --> I["Zentrales Postfach für AB angeben"]
+    I --> J["Fortlaufende Zulassungs- und GSR-Konformität aufnehmen"]
+    J --> K["Anhänge und Empfänger prüfen"]
+    K --> L["Formelle Bestellung versenden"]
+    L --> M["Gesendete E-Mail speichern"]
+    M --> N["In SAP hochladen und dem Projekt zuordnen"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)

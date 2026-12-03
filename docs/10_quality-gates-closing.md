@@ -152,3 +152,141 @@ graph LR
 ---
 
 [← 返回总目录](../README.md)
+
+---
+
+## Deutsch · Teil 10: Qualitätstore und Schnellprüfungen
+
+> **Prozessziel:** Verhindern, dass unvollständige, widersprüchliche oder nicht freigegebene Vorgänge wichtige Verpflichtungspunkte passieren.<br>
+> **Hauptverantwortlich:** Verantwortliche der jeweiligen Qualitätstore.<br>
+> **Wichtige Kontrollen:** Bei Nichtbestehen stoppen, nach Korrektur erneut prüfen und Ausnahmen schriftlich freigeben lassen.
+
+### 45. Gesamtprozess der sieben Qualitätstore
+
+```mermaid
+graph LR
+    A["QG1 Anfrageunterlagen vollständig"] --> B["QG2 Angebot technisch und kaufmännisch konsistent"]
+    B --> C["QG3 Bestellunterlagen geprüft und freigegeben"]
+    C --> D["QG4 SAP-Bestellung und Freigabe abgeschlossen"]
+    D --> E["QG5 AB geprüft; keine offene Abweichung"]
+    E --> F["QG6 Wareneingang formal qualitätsfreigegeben"]
+    F --> G["QG7 Unterlagen archiviert und Risiken geschlossen"]
+    A -- Nicht bestanden --> A1["Unterlagen ergänzen und erneut prüfen"]
+    B -- Nicht bestanden --> B1["Lieferant überarbeitet das Angebot"]
+    C -- Nicht bestanden --> C1["Lieferant überarbeitet die Bestellunterlagen"]
+    D -- Nicht bestanden --> D1["Formelle Bestellung nicht versenden"]
+    E -- Nicht bestanden --> E1["AB korrigieren oder Abweichung freigeben"]
+    F -- Nicht bestanden --> F1["Korrektur und erneute Prüfung durchführen"]
+    G -- Nicht bestanden --> G1["Projekt als offen führen"]
+```
+
+### 46. Schnellprüfung vor der Bestellung
+
+```mermaid
+graph LR
+    A["SAP-Bestellung anlegen"] --> B{"Abschließende technische Prüfung gültig"}
+    B -- Nein --> X["Bestellung stoppen"]
+    B -- Ja --> C{"Finales Angebot gültig"}
+    C -- Nein --> X
+    C -- Ja --> D{"Bestellunterlagen ohne Abweichung"}
+    D -- Nein --> X
+    D -- Ja --> E{"Lieferantenunternehmen korrekt"}
+    E -- Nein --> X
+    E -- Ja --> F{"BANF und PSP korrekt"}
+    F -- Nein --> X
+    F -- Ja --> G{"Preis und Steuerkennzeichen korrekt"}
+    G -- Nein --> X
+    G -- Ja --> H{"Ankunftsdatum und Adresse freigegeben"}
+    H -- Nein --> X
+    H -- Ja --> I["Bestellung in ME21N zulässig"]
+```
+
+### 47. Schnellprüfung vor Versand der Bestellung
+
+```mermaid
+graph LR
+    A["Bestellung an Lieferanten versenden"] --> B{"ME23N-Prüfung bestanden"}
+    B -- Nein --> X["Versand untersagt"]
+    B -- Ja --> C{"SAP-Freigabe abgeschlossen"}
+    C -- Nein --> X
+    C -- Ja --> D{"Unterschriftsunterlagen vollständig"}
+    D -- Nein --> X
+    D -- Ja --> E{"Bestellnummer und Projekt korrekt"}
+    E -- Nein --> X
+    E -- Ja --> F{"Ankunftsdatum und Lieferadresse korrekt"}
+    F -- Nein --> X
+    F -- Ja --> G{"AB und Produktionsplanung angefordert"}
+    G -- Nein --> X
+    G -- Ja --> H{"Fortlaufende GSR-Konformität enthalten"}
+    H -- Nein --> X
+    H -- Ja --> I["Formelle Bestellung darf versendet werden"]
+```
+
+### 48. Schnellprüfung vor der Freigabe des Wareneingangs
+
+```mermaid
+graph LR
+    A["Fahrgestell eingetroffen"] --> B{"Projekt und Bestellung stimmen überein"}
+    B -- Nein --> X["Einlagerung aussetzen"]
+    B -- Ja --> C{"VIN stimmt überein"}
+    C -- Nein --> X
+    C -- Ja --> D{"Konfiguration entspricht Bestellung und AB"}
+    D -- Nein --> Y["Qualitätsfreigabe verweigern"]
+    D -- Ja --> E{"Keine Transportschäden"}
+    E -- Nein --> Y
+    E -- Ja --> F{"Begleit- und Zulassungsunterlagen vollständig"}
+    F -- Nein --> Y
+    F -- Ja --> G{"SAP und Übersicht aktualisiert"}
+    G -- Nein --> H["Systemdaten ergänzen"]
+    H --> G
+    G -- Ja --> I["Qualitätsfreigabe erteilen und an Produktion übergeben"]
+```
+
+### 49. Schnellreferenz wichtiger Regeln
+
+```mermaid
+graph LR
+    A["Terminabweichung = SOP minus Ankunftsdatum"] --> B["Positiv = frühere Ankunft"]
+    A --> C["Negativ = verspätete Ankunft"]
+    B --> D["Mehr als +30 Tage: Verschiebung bewerten"]
+    C --> E["Mindestens 14 Tage verspätet: Risiko eskalieren"]
+```
+
+```mermaid
+graph LR
+    A["Bestellwert prüfen"] --> B["Offer = finales Angebot"]
+    A --> C["Order = formelle Unterlagen und SAP-Bestellung"]
+    A --> D["Sale = Fahrgestell-Verkaufspreis im Kundenauftrag"]
+    B --> E["Offer und Order vergleichen"]
+    C --> E
+    E --> F["Order und Sale vergleichen"]
+    D --> F
+    F --> G{"Sale niedriger als Order"}
+    G -- Ja --> H["Stoppen und schriftlich bestätigen lassen"]
+    G -- Nein --> I["Preisprüfung bestanden"]
+```
+
+```mermaid
+graph LR
+    A["Fahrgestell-Compliance steuern"] --> B["GSR-Anforderung bereits in der Anfrage angeben"]
+    B --> C["In den Bestellunterlagen erneut bestätigen"]
+    C --> D["Fortlaufende Zulassungsfähigkeit in der formellen Bestellung festhalten"]
+    D --> E["Status in der AB prüfen"]
+    E --> F["Gesetzliche Anforderungen und Dokumente bei Ankunft prüfen"]
+    F --> G["Compliance während des Fahrzeugaufbaus aufrechterhalten"]
+```
+
+### 50. Abschlussstatus
+
+```mermaid
+graph LR
+    A["Fahrgestell qualitätsfreigegeben"] --> B["Lieferschein archiviert"]
+    B --> C["Finale AB archiviert"]
+    C --> D["Alle Änderungen geschlossen"]
+    D --> E["Status der Zulassungsunterlagen eindeutig"]
+    E --> F["SAP-Anhänge vollständig"]
+    F --> G["Projektordner und Versionen vollständig"]
+    G --> H["Fahrgestellbeschaffung formell abgeschlossen"]
+```
+
+[← Zurück zum Verzeichnis](../README.md)
