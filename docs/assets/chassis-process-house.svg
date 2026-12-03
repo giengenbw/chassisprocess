@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Chassis Process House</title>
+  <desc id="desc">A shield and road mark representing a controlled chassis procurement process.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173B57"/>
+      <stop offset="1" stop-color="#167D5A"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="144" height="144" rx="34" fill="#F2F6F8"/>
+  <path d="M80 22 128 40v34c0 31-20 53-48 66C52 127 32 105 32 74V40z" fill="url(#g)"/>
+  <path d="M56 48h48v9H56zm0 18h48v9H56z" fill="#fff" opacity=".92"/>
+  <path d="M73 80h14v45H73z" fill="#fff"/>
+  <path d="m68 83 12-10 12 10v7H68z" fill="#F2B84B"/>
+  <path d="M78 93h4v8h-4zm0 15h4v8h-4z" fill="#167D5A"/>
+</svg>
