@@ -1,6 +1,24 @@
-# Chassis Procurement Process
+<p align="center">
+  <img src="assets/logo.png" alt="Chassis Procurement Process" width="128" />
+</p>
 
-Process standard for chassis procurement, from project demand through order release, delivery control, receipt, and closing.
+<h1 align="center">Chassis Procurement Process</h1>
+
+<p align="center">Process standard for chassis procurement, from project demand through order release, delivery control, receipt, and closing.</p>
+
+<p align="center">
+  <a href="#readme-en"><img alt="English" src="https://img.shields.io/badge/English-EN-0F766E?style=for-the-badge" /></a>
+  <a href="#readme-de"><img alt="Deutsch" src="https://img.shields.io/badge/Deutsch-DE-0F766E?style=for-the-badge" /></a>
+  <a href="#readme-zh"><img alt="中文" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-ZH-0F766E?style=for-the-badge" /></a>
+</p>
+
+<p align="center">
+  <img alt="Docs" src="https://img.shields.io/badge/Docs-Markdown-083FA1?style=flat-square" />
+  <img alt="version" src="https://img.shields.io/badge/version-V10.2-0F172A?style=flat-square" />
+  <img alt="status" src="https://img.shields.io/badge/status-standard-334155?style=flat-square" />
+</p>
+
+<a id="readme-en"></a>
 
 ## English
 
@@ -70,6 +88,8 @@ A Markdown reader that can render Mermaid `graph LR` diagrams. GitHub preview is
 - V10.2 in `CHANGELOG.md` is a document version, not a software release.
 - Do not add customer, supplier, employee, or price data to the process files.
 
+<a id="readme-de"></a>
+
 ## Deutsch
 
 ### Überblick
@@ -137,6 +157,8 @@ Ein Markdown-Leser, der Mermaid-Diagramme mit `graph LR` darstellt. Die in `CONT
 - Die Moduldateien bleiben Chinesisch-dann-Deutsch. Diese README ist Englisch, dann Deutsch, dann Chinesisch und ersetzt den Modultext nicht.
 - V10.2 in `CHANGELOG.md` ist eine Dokumentversion, keine Softwareversion.
 - Keine Kunden-, Lieferanten-, Mitarbeiter- oder Preisdaten in die Prozessdateien schreiben.
+
+<a id="readme-zh"></a>
 
 ## 中文
 
